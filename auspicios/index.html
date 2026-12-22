@@ -14,6 +14,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; base-uri 'self'; object-src 'none'; form-action 'self'">
 <title>Auspicia a Club Murano · Club Deportivo Murano</title>
 <meta name="description" content="Súmate como auspiciador de Club Murano: club de vóleibol campeón de la Liga A1, con cerca de 500 deportistas de la Sub 12 al primer equipo. Conoce las formas de auspiciar y contáctanos.">
 <link rel="canonical" href="https://clubmurano.github.io/auspicios/">
@@ -101,6 +103,11 @@ a:focus-visible,button:focus-visible{outline:3px solid #ffd21f;outline-offset:3p
 .form input,.form select,.form textarea{width:100%;min-height:46px;border:1.5px solid #b9b0a1;background:#fff;padding:10px 12px;font:15px Archivo,sans-serif;color:var(--bk)}
 .form textarea{min-height:90px;resize:vertical}
 .form .send{min-height:54px;border:0;background:var(--bk);color:#fff;font:700 14px Archivo,sans-serif;letter-spacing:.08em;cursor:pointer;border-radius:999px}
+.form .consent{display:flex}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.consent{display:flex!important;align-items:flex-start;gap:10px;font:400 13px/1.4 Archivo,sans-serif!important;letter-spacing:0!important;text-transform:none;color:inherit}
+.consent input{flex:none;width:20px!important;height:20px!important;min-height:0!important;margin:1px 0 0;accent-color:#ff5a00;color-scheme:light;position:static!important;opacity:1!important}
+.consent a{color:inherit;font-weight:700}
 .form .ok{display:none;margin:0;padding:12px 14px;background:var(--bk);color:#fff;font-size:14px}.form .ok.show{display:block}.form .ok.err{background:#b00020}
 .foot{background:var(--bk);color:#fff;padding:40px 0;font-size:14px}
 .foot .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}.foot a{color:var(--or)}
@@ -195,6 +202,8 @@ a:focus-visible,button:focus-visible{outline:3px solid #ffd21f;outline-offset:3p
    <div class="row"><label>CORREO<input name="correo" type="email" autocomplete="email" required></label><label>TELÉFONO<input name="telefono" type="tel" autocomplete="tel"></label></div>
    <label>ME INTERESA<select name="interes"><option>Auspiciador principal</option><option>Auspiciador oficial</option><option>Colaborador</option><option>Canje</option><option>Aún no lo sé</option></select></label>
    <label>MENSAJE<textarea name="mensaje" placeholder="Cuéntanos qué buscas"></textarea></label>
+   <div class="hp" aria-hidden="true"><label>No completar<input name="_honey" tabindex="-1" autocomplete="off"></label></div>
+   <label class="consent"><input type="checkbox" name="acepta_privacidad" value="Sí" required><span>Acepto la <a href="../privacidad/" target="_blank" rel="noopener">política de privacidad</a>.</span></label>
    <button class="send" type="submit">ENVIAR →</button>
    <p class="ok" role="status"></p>
   </form>
@@ -206,7 +215,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #ffd21f;outline-offset:3p
  <div class="wrap">
   <p><strong>CLUB DEPORTIVO MURANO</strong><br>Vóleibol · Santiago</p>
   <p><a href="mailto:adm.clubmurano@gmail.com">adm.clubmurano@gmail.com</a><br>Sandra Henríquez · <a href="https://wa.me/56934669318" target="_blank" rel="noopener">+56 9 3466 9318</a></p>
-  <p>Instagram <a href="https://www.instagram.com/muranovoley/" target="_blank" rel="noopener">@muranovoley</a></p>
+  <p>Instagram <a href="https://www.instagram.com/muranovoley/" target="_blank" rel="noopener">@muranovoley</a><br><a href="../privacidad/">Política de privacidad</a></p>
  </div>
 </footer>
 <script>
@@ -225,7 +234,8 @@ const FORM_URL='';
 const f=document.querySelector('form.form');
 f.addEventListener('submit',async e=>{e.preventDefault();const ok=f.querySelector('.ok'),btn=f.querySelector('.send');
  const say=(t,bad)=>{ok.textContent=t;ok.classList.toggle('err',!!bad);ok.classList.add('show')};
- if(!f.checkValidity()){say('Completa empresa, nombre y correo.',1);const b=f.querySelector(':invalid');b&&b.focus();return}
+ if(f.querySelector('[name=_honey]').value){f.reset();say('¡Listo! Recibimos tus datos.');return}
+ if(!f.checkValidity()){say('Completa empresa, nombre y correo, y acepta la política de privacidad.',1);const b=f.querySelector(':invalid');b&&b.focus();return}
  if(!FORM_URL){say('Vista previa: este formulario todavía no está conectado. Escríbenos a adm.clubmurano@gmail.com.',1);return}
  const data=Object.fromEntries(new FormData(f));data._subject='Auspicio web · '+data.empresa;data._template='table';data._captcha='false';
  btn.disabled=true;try{const r=await fetch(FORM_URL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});if(!r.ok)throw 0;f.reset();say('¡Gracias! Te contactaremos pronto.');(window.dataLayer=window.dataLayer||[]).push({event:'generate_lead',form_name:'auspicio'})}

@@ -14,6 +14,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; base-uri 'self'; object-src 'none'; form-action 'self'">
 <title>Escuela de Verano 2027 · Club Deportivo Murano</title>
 <meta name="description" content="Escuela de Verano 2027 de Club Murano: vóleibol para damas y varones Sub 12 a Sub 18, de lunes a viernes de 9:30 a 13:30 en Murano Bilbao, Las Condes. $85.000 por semana, incluye polera.">
 <link rel="canonical" href="https://clubmurano.github.io/escuela-de-verano/">
@@ -137,6 +139,11 @@ a:focus-visible,button:focus-visible{outline:3px solid #ffd21f;outline-offset:3p
 .form input,.form select,.form textarea{width:100%;min-height:46px;border:1.5px solid #b9b0a1;background:#fff;padding:10px 12px;font:15px Archivo,sans-serif;color:var(--bk)}
 .form textarea{min-height:80px;resize:vertical}
 .form .send{min-height:54px;border:0;background:var(--bk);color:#fff;font:700 14px Archivo,sans-serif;letter-spacing:.08em;cursor:pointer;border-radius:999px}
+.form .consent{display:flex}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.consent{display:flex!important;align-items:flex-start;gap:10px;font:400 13px/1.4 Archivo,sans-serif!important;letter-spacing:0!important;text-transform:none;color:inherit}
+.consent input{flex:none;width:20px!important;height:20px!important;min-height:0!important;margin:1px 0 0;accent-color:#ff5a00;color-scheme:light;position:static!important;opacity:1!important}
+.consent a{color:inherit;font-weight:700}
 .form .ok{display:none;margin:0;padding:12px 14px;background:var(--bk);color:#fff;font-size:14px}.form .ok.show{display:block}.form .ok.err{background:#b00020}
 .form small{color:#555}
 .foot{background:var(--bk);color:#fff;padding:40px 0;font-size:14px}
@@ -255,6 +262,8 @@ a:focus-visible,button:focus-visible{outline:3px solid #ffd21f;outline-offset:3p
    <div class="row"><label>NOMBRE DE QUIEN JUEGA<input name="jugador" required></label><label>AÑO DE NACIMIENTO<input name="nacimiento" inputmode="numeric" maxlength="4" placeholder="Ej: 2013"></label></div>
    <div class="row"><label>RAMA<select name="rama"><option>Damas</option><option>Varones</option></select></label><label>CATEGORÍA<select name="categoria"><option>Sub 12</option><option>Sub 14</option><option>Sub 16</option><option>Sub 18</option><option>No sé</option></select></label></div>
    <label>SEMANAS QUE TE INTERESAN<textarea name="semanas" placeholder="Ej: las 2 primeras semanas de enero"></textarea></label>
+   <div class="hp" aria-hidden="true"><label>No completar<input name="_honey" tabindex="-1" autocomplete="off"></label></div>
+   <label class="consent"><input type="checkbox" name="acepta_privacidad" value="Sí" required><span>Soy mayor de edad o apoderado/a y acepto la <a href="../privacidad/" target="_blank" rel="noopener">política de privacidad</a>.</span></label>
    <button class="send" type="submit">QUIERO MI CUPO →</button>
    <p class="ok" role="status"></p>
    <small>Te contactamos por WhatsApp o correo para confirmar.</small>
@@ -267,7 +276,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #ffd21f;outline-offset:3p
  <div class="wrap">
   <p><strong>CLUB DEPORTIVO MURANO</strong><br>Vóleibol · Santiago</p>
   <p><a href="mailto:adm.clubmurano@gmail.com">adm.clubmurano@gmail.com</a><br>Sandra Henríquez · <a href="https://wa.me/56934669318" target="_blank" rel="noopener">+56 9 3466 9318</a></p>
-  <p>Instagram <a href="https://www.instagram.com/muranovoley/" target="_blank" rel="noopener">@muranovoley</a><br><a href="../auspicios/">Auspicia a Murano →</a></p>
+  <p>Instagram <a href="https://www.instagram.com/muranovoley/" target="_blank" rel="noopener">@muranovoley</a><br><a href="../auspicios/">Auspicia a Murano →</a><br><a href="../privacidad/">Política de privacidad</a></p>
  </div>
 </footer>
 
@@ -309,7 +318,8 @@ const dl=o=>{(window.dataLayer=window.dataLayer||[]).push(o)};
 const f=document.querySelector('form.form');
 f.addEventListener('submit',async e=>{e.preventDefault();const ok=f.querySelector('.ok'),btn=f.querySelector('.send');
  const say=(t,bad)=>{ok.textContent=t;ok.classList.toggle('err',!!bad);ok.classList.add('show')};
- if(!f.checkValidity()){say('Completa los campos obligatorios: apoderado/a, WhatsApp, correo y nombre de quien juega.',1);const b=f.querySelector(':invalid');b&&b.focus();return}
+ if(f.querySelector('[name=_honey]').value){f.reset();say('¡Listo! Recibimos tus datos.');return}
+ if(!f.checkValidity()){say('Completa los campos obligatorios (apoderado/a, WhatsApp, correo y nombre de quien juega) y acepta la política de privacidad.',1);const b=f.querySelector(':invalid');b&&b.focus();return}
  if(!FORM_URL){say('Vista previa: este formulario todavía no está conectado, así que no se envió nada.',1);return}
  const data=Object.fromEntries(new FormData(f));data._subject='Escuela de verano 2027 · '+data.rama+' '+data.categoria;data._template='table';data._captcha='false';
  btn.disabled=true;try{const r=await fetch(FORM_URL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});if(!r.ok)throw 0;f.reset();say('¡Listo! Recibimos tus datos y te contactaremos pronto.');dl({event:'generate_lead',form_name:'escuela_verano'})}

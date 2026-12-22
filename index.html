@@ -15,6 +15,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; base-uri 'self'; object-src 'none'; form-action 'self'">
 <title>Club Deportivo Murano · Vóleibol</title>
 <meta name="description" content="Club Deportivo Murano: vóleibol en Santiago. Damas campeonas y varones tricampeones de la Liga A1. Categorías Sub 12 a TC, Escuela de Verano 2027, horarios, valores e inscripciones.">
 <link rel="canonical" href="https://clubmurano.github.io/">
@@ -375,6 +377,11 @@ fieldset{border:0;padding:0;margin:0}legend{font:700 10px Archivo,sans-serif;let
 .send{min-height:56px;border:2px solid var(--bk);background:var(--or);color:var(--bk);font:700 15px Archivo,sans-serif;letter-spacing:.08em;cursor:pointer;box-shadow:5px 5px 0 var(--bk)}
 .note{font-size:12px;color:#666;margin:0}
 .ok{display:none;padding:12px 14px;background:var(--bk);color:#fff;font-size:14px}.ok.err{background:#b00020}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.consent{display:flex!important;align-items:flex-start;gap:10px;font:400 13px/1.4 Archivo,sans-serif!important;letter-spacing:0!important;text-transform:none;color:inherit}
+.consent input{flex:none;width:20px!important;height:20px!important;min-height:0!important;margin:1px 0 0;accent-color:#ff5a00;color-scheme:light;position:static!important;opacity:1!important}
+.consent a{color:inherit;font-weight:700}
+
 .ok.show{display:block}
 @media(max-width:900px){.sheet .cnt{grid-template-columns:1fr;gap:32px;padding:40px 24px}.row{grid-template-columns:1fr}}
 </style>
@@ -392,6 +399,7 @@ fieldset{border:0;padding:0;margin:0}legend{font:700 10px Archivo,sans-serif;let
      <label class="f">CORREO<input type="email" name="correo" placeholder="nombre@correo.cl" autocomplete="email" required></label>
      <fieldset><legend>ME INTERESA</legend><div class="opts">
       <label><input type="checkbox" name="interes" value="Valores" checked><span>VALORES</span></label><label><input type="checkbox" name="interes" value="Clínicas" checked><span>CLÍNICAS</span></label><label><input type="checkbox" name="interes" value="Inscripciones" checked><span>INSCRIPCIONES</span></label><label><input type="checkbox" name="interes" value="Escuela de verano"><span>ESCUELA DE VERANO</span></label></div></fieldset>
+     <div class="hp" aria-hidden="true"><label>No completar<input name="_honey" tabindex="-1" autocomplete="off"></label></div><label class="consent"><input type="checkbox" name="acepta_privacidad" value="Sí" required><span>Soy mayor de edad o apoderado/a y acepto la <a href="privacidad/" target="_blank" rel="noopener">política de privacidad</a>.</span></label>
      <button class="send" type="submit">QUIERO RECIBIR LOS VALORES →</button>
      <p class="ok" role="status"></p>
      <p class="note">Puedes darte de baja cuando quieras.</p>
@@ -637,7 +645,7 @@ fieldset{border:0;padding:0;margin:0}legend{font:700 10px Archivo,sans-serif;let
   <div class="cols">
    <p><strong>CLUB DEPORTIVO MURANO</strong>Vóleibol · Chile</p>
    <p><a href="mailto:adm.clubmurano@gmail.com">adm.clubmurano@gmail.com</a><br>Sandra Henríquez · <a href="https://wa.me/56934669318" target="_blank" rel="noopener">+56 9 3466 9318</a></p>
-   <p>Instagram <a href="https://www.instagram.com/muranovoley/" target="_blank" rel="noopener">@muranovoley</a><br>Facebook ClubMuranoVoleibol<br><a href="auspicios/">Auspicia a Murano →</a></p>
+   <p>Instagram <a href="https://www.instagram.com/muranovoley/" target="_blank" rel="noopener">@muranovoley</a><br>Facebook ClubMuranoVoleibol<br><a href="auspicios/">Auspicia a Murano →</a><br><a href="privacidad/">Política de privacidad</a></p>
   </div>
  </div>
 </footer>
@@ -667,6 +675,7 @@ fieldset{border:0;padding:0;margin:0}legend{font:700 10px Archivo,sans-serif;let
    <label class="f">CORREO<input type="email" name="correo" placeholder="nombre@correo.cl" autocomplete="email" required></label>
    <div class="row"><label class="f">NOMBRE DE QUIEN JUEGA<input type="text" name="jugador" placeholder="Nombre del jugador/a"></label><label class="f">AÑO DE NACIMIENTO<input type="text" name="nacimiento" inputmode="numeric" maxlength="4" placeholder="Ej: 2013"></label></div>
    <fieldset><legend>RAMA</legend><div class="opts"><label><input type="radio" name="rama" value="Damas" checked><span>DAMAS</span></label><label><input type="radio" name="rama" value="Varones"><span>VARONES</span></label><label><input type="radio" name="rama" value="Escuela de verano"><span>ESCUELA DE VERANO</span></label></div></fieldset>
+   <div class="hp" aria-hidden="true"><label>No completar<input name="_honey" tabindex="-1" autocomplete="off"></label></div><label class="consent"><input type="checkbox" name="acepta_privacidad" value="Sí" required><span>Soy mayor de edad o apoderado/a y acepto la <a href="privacidad/" target="_blank" rel="noopener">política de privacidad</a>.</span></label>
    <button class="send" type="submit">QUIERO INSCRIBIR →</button>
    <p class="ok" role="status"></p>
   </form>
@@ -757,7 +766,8 @@ const dl=o=>{(window.dataLayer=window.dataLayer||[]).push(o)};
 document.querySelectorAll('form.demo').forEach(f=>f.addEventListener('submit',async e=>{
  e.preventDefault();const ok=f.querySelector('.ok'),btn=f.querySelector('button[type=submit]');
  const say=(t,bad)=>{ok.textContent=t;ok.classList.toggle('err',!!bad);ok.classList.add('show')};
- if(!f.checkValidity()){const bad=f.querySelector(':invalid');say('Revisa los campos marcados: nombre, correo'+(f.dataset.form==='inscripcion'?' y WhatsApp':'')+' son obligatorios.',1);bad&&bad.focus();return}
+ if(f.querySelector('[name=_honey]').value){f.reset();say('¡Listo! Recibimos tus datos.');return}
+ if(!f.checkValidity()){const bad=f.querySelector(':invalid');say('Revisa los campos marcados: nombre, correo'+(f.dataset.form==='inscripcion'?' y WhatsApp':'')+' son obligatorios, y debes aceptar la política de privacidad.',1);bad&&bad.focus();return}
  const fd=new FormData(f),data={};fd.forEach((v,k)=>{data[k]=data[k]?data[k]+', '+v:v});
  data._subject=f.dataset.form==='inscripcion'?'Nueva inscripción web · '+(data.rama||''):'Nuevo contacto web · avisos de valores';
  data._template='table';data._captcha='false';
