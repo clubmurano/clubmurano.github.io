@@ -162,11 +162,11 @@ a:focus-visible,button:focus-visible{outline:3px solid #ffd21f;outline-offset:3p
  <div class="wrap">
   <div>
    <p class="crumb"><a href="../">Inicio</a> / Escuela de verano</p>
-   <span class="status">● Inscripciones abiertas</span>
+   <span class="status" data-v="estado">● Inscripciones abiertas</span>
    <p class="big" aria-hidden="true">Verano</p>
    <h1>Escuela de verano 2027</h1>
    <p>Vóleibol todo el verano con Club Murano. Damas y varones de todos los niveles, de la Sub 12 a la Sub 18, de lunes a viernes en Murano Bilbao.</p>
-   <div class="ctas"><a class="btn" href="#inscripcion">Reservar cupo · $85.000 / semana</a><a class="btn ghost" href="#videos">Ver videos</a></div>
+   <div class="ctas"><a class="btn" href="#inscripcion">Reservar cupo · <span data-v="precio">$85.000</span> / semana</a><a class="btn ghost" href="#videos">Ver videos</a></div>
   </div>
   <figure><img src="../img/verano.jpg" width="1100" height="1465" alt="Grupo de la escuela de verano de Murano en el gimnasio"></figure>
  </div>
@@ -174,11 +174,11 @@ a:focus-visible,button:focus-visible{outline:3px solid #ffd21f;outline-offset:3p
 
 <section class="facts" aria-label="Datos clave">
  <div class="wrap">
-  <div><small>Fechas</small><b>14 dic – 12 feb</b><span>Temporada 2026-27</span></div>
-  <div><small>Categorías</small><b>Sub 12 a Sub 18</b><span>Damas y varones</span></div>
-  <div><small>Horario</small><b>9:30 – 13:30</b><span>Lunes a viernes</span></div>
-  <div><small>Lugar</small><b>Murano Bilbao</b><span>Francisco Bilbao 8720, Las Condes</span></div>
-  <div><small>Valor</small><b>$85.000</b><span>Por semana · incluye polera</span></div>
+  <div><small>Fechas</small><b data-v="fechas">14 dic – 12 feb</b><span data-v="fechas (detalle)">Temporada 2026-27</span></div>
+  <div><small>Categorías</small><b data-v="categorias">Sub 12 a Sub 18</b><span data-v="categorias (detalle)">Damas y varones</span></div>
+  <div><small>Horario</small><b data-v="horario">9:30 – 13:30</b><span data-v="dias">Lunes a viernes</span></div>
+  <div><small>Lugar</small><b data-v="lugar">Murano Bilbao</b><span data-v="direccion">Francisco Bilbao 8720, Las Condes</span></div>
+  <div><small>Valor</small><b data-v="precio">$85.000</b><span data-v="incluye">Por semana · incluye polera</span></div>
  </div>
 </section>
 
@@ -244,7 +244,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #ffd21f;outline-offset:3p
 <section class="sec ins" id="inscripcion">
  <div class="wrap">
   <div><p class="lbl" style="color:var(--bk)">Inscripción</p><h2>Reserva<br>tu cupo</h2>
-   <p class="pr">$85.000 / semana</p><p>Incluye polera. Déjanos tus datos y te contactamos para confirmar las semanas y el pago.</p></div>
+   <p class="pr"><span data-v="precio">$85.000</span> / semana</p><p>Incluye polera. Déjanos tus datos y te contactamos para confirmar las semanas y el pago.</p></div>
   <form class="form" novalidate data-form="escuela_verano">
    <div class="row"><label>NOMBRE DEL APODERADO/A<input name="apoderado" autocomplete="name" required></label><label>WHATSAPP<input name="whatsapp" type="tel" autocomplete="tel" placeholder="+56 9 ____ ____" required></label></div>
    <label>CORREO<input name="correo" type="email" autocomplete="email" placeholder="nombre@correo.cl" required></label>
@@ -269,6 +269,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #ffd21f;outline-offset:3p
  </div>
 </footer>
 
+<script src="../assets/hoja.js"></script>
 <script>
 {
 /* logo M (igual que en la portada) */
@@ -303,6 +304,10 @@ const CO=[['Sebastián Cerda Acosta','Head coach','lic.sebastiancerda','staff-li
  ['Nicolás Corral','Asistente varones','necocorral','',['Mundial U19 2023 con Argentina','Campeón Sudamericano de Clubes Sub 14 2026']]];
 document.getElementById('coaches').innerHTML=CO.map(([n,c,ig,f,l])=>`<article class="co"><div class="av">${f?`<img src="../img/${f}.jpg" alt="Foto de ${n}" loading="lazy">`:`<b aria-hidden="true">${n.split(' ').slice(0,2).map(w=>w[0]).join('')}</b>`}</div><h3>${n}</h3><span class="cg">${c}</span><ul>${l.map(x=>`<li>★ ${x}</li>`).join('')}</ul><a href="https://www.instagram.com/${ig}/" target="_blank" rel="noopener">@${ig}</a></article>`).join('');
 
+/* ===== DATOS DESDE LA PLANILLA DE GOOGLE (pestaña "Verano", ver assets/hoja.js) ===== */
+if(window.MuranoHoja)MuranoHoja('Verano').then(rows=>{if(!rows||!rows.length)return;const N=MuranoHoja.norm,V={};
+ rows.forEach(r=>{if(r.dato)V[N(r.dato)]=r.valor||''});
+ document.querySelectorAll('[data-v]').forEach(el=>{const v=V[el.dataset.v];if(v)el.textContent=el.dataset.v==='estado'?'● '+v:v})});
 const dl=o=>{(window.dataLayer=window.dataLayer||[]).push(o)};
 const f=document.querySelector('form.form');
 f.addEventListener('submit',async e=>{e.preventDefault();const ok=f.querySelector('.ok'),btn=f.querySelector('.send');

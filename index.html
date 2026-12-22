@@ -241,6 +241,14 @@ img{height:auto}
 .games em{font:700 10px Archivo,sans-serif;font-style:normal;letter-spacing:.08em;padding:4px 8px;background:var(--or);color:var(--bk)}
 .games em.l{background:var(--dk);color:var(--gr)}
 .hist{margin:0;font-weight:600;font-size:14px}
+.prox{margin-top:48px;background:var(--bk);color:#fff;padding:28px 30px;border-top:8px solid var(--or)}
+.prox h3{font-size:clamp(32px,4vw,48px);margin-bottom:14px}
+.prox ul{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.prox li{display:grid;grid-template-columns:200px 90px minmax(0,1fr) minmax(0,1fr);gap:6px 18px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.prox time{font:400 22px Anton,sans-serif;color:var(--or);text-transform:uppercase}
+.prox .rm{font:700 11px Archivo,sans-serif;letter-spacing:.08em;background:#fff;color:var(--bk);padding:4px 8px;justify-self:start}
+.prox b{font-size:17px}.prox small{color:#bbb;font-size:13px}
+@media(max-width:700px){.prox li{grid-template-columns:1fr auto}.prox li small{grid-column:1/-1}}
 .histo{margin-top:56px;padding-bottom:20px}
 .histo .hh{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px;border-bottom:3px solid var(--bk);padding-bottom:14px;margin-bottom:26px}
 .histo h3{font-size:clamp(36px,4.5vw,56px)}.histo .hh p{margin:0;max-width:420px;color:#444}
@@ -263,7 +271,7 @@ img{height:auto}
 <section class="sec light" id="temporada">
  <div class="rip" data-c="#f4f1ec" data-r="#ffffff"></div>
  <div class="wrap">
-  <div class="head"><div><p class="lbl">Liga A1 2026-27</p><h2>La temporada<br>en números</h2></div><p>Resultados de damas y varones en la fase regular. Datos de Volleybox al 10 de diciembre de 2026.</p></div>
+  <div class="head"><div><p class="lbl">Liga A1 2026-27</p><h2>La temporada<br>en números</h2></div><p id="t-upd">Resultados de damas y varones en la fase regular. Datos de Volleybox al 10 de diciembre de 2026.</p></div>
   <div class="panels">
    <article class="panel"><div class="rim torn" data-amp="12"></div><div class="pbg torn" data-amp="12"></div><span class="tape" style="top:-14px;left:40px;transform:rotate(-7deg)"></span>
     <div class="ph"><h3>Damas</h3><span class="chip">FASE REGULAR</span></div>
@@ -281,6 +289,10 @@ img{height:auto}
     <ul class="games"><li><time>8 DIC</time><span>vs Universitarios (visita)</span><b>3-0</b><em>GANÓ</em></li><li><time>6 DIC</time><span>vs U. Católica</span><b>3-2</b><em>GANÓ</em></li><li><time>5 DIC</time><span>vs Deportes Linares (visita)</span><b>3-2</b><em>GANÓ</em></li><li><time>28 NOV</time><span>vs Estadio Español (visita)</span><b>3-1</b><em>GANÓ</em></li><li><time>22 NOV</time><span>vs Stout Viña</span><b>3-0</b><em>GANÓ</em></li></ul>
     <p class="hist">🏆 Campeones Liga A1 22/23 · 23/24 · 24/25 · Subcampeones 25/26 · Sudamericano de Clubes 2025/26: 8°</p>
    </article>
+  </div>
+  <div class="prox" id="prox" hidden>
+   <h3>Próximos partidos</h3>
+   <ul id="prox-l"></ul>
   </div>
   <div class="histo">
    <div class="hh"><h3>Años anteriores</h3><p>Lo que ha conseguido Murano en la Liga A1 y en el Sudamericano de Clubes.</p></div>
@@ -786,6 +798,27 @@ if(location.hash==='#inscribete'){history.replaceState(null,'',location.pathname
 let seen=false;try{seen=sessionStorage.getItem('murano-popup')==='1'}catch(e){}
 if(!seen)setTimeout(()=>{open();try{sessionStorage.setItem('murano-popup','1')}catch(e){}},1500);
 }
+</script>
+<script src="assets/hoja.js"></script>
+<script>
+/* ===== DATOS DESDE LA PLANILLA DE GOOGLE (assets/hoja.js) =====
+   Si la planilla no está configurada o no responde, quedan los datos escritos arriba. */
+(function(){if(!window.MuranoHoja)return;const H=MuranoHoja,E=H.esc,N=H.norm;
+const panels=[...document.querySelectorAll('#temporada .panel')],idx=r=>N(r).startsWith('var')?1:0;
+H('Temporada').then(rows=>{if(!rows||!rows.length)return;let upd='';
+ rows.forEach(r=>{const p=panels[idx(r.rama)];if(!p)return;const v=[r.partidos,r.ganados,r.perdidos,r.sets];
+  p.querySelectorAll('.nums strong').forEach((el,i)=>{if(v[i])el.textContent=v[i]});
+  const pj=parseFloat(r.partidos),g=parseFloat(r.ganados);if(pj>0&&g>=0){const pc=Math.round(g/pj*100);p.querySelector('.pct').textContent=pc+'% DE PARTIDOS GANADOS';p.querySelector('.bar i').style.width=pc+'%'}
+  if(r.fase)p.querySelector('.chip').textContent=r.fase.toUpperCase();if(r.actualizado&&!upd)upd=r.actualizado});
+ if(upd)document.getElementById('t-upd').textContent='Resultados de damas y varones en la Liga A1. Actualizado al '+upd+'.'});
+H('Resultados').then(rows=>{if(!rows||!rows.length)return;[0,1].forEach(k=>{const L=rows.filter(r=>idx(r.rama)===k).slice(0,5);if(!L.length)return;
+ panels[k].querySelector('.games').innerHTML=L.map(r=>{const [a,b]=(r.resultado||'').split('-').map(Number);let gano=N(r['gano/perdio']||'');gano=gano?gano.startsWith('g'):a>b;
+  const cond=N(r['local/visita']||'').startsWith('v')?' (visita)':'';return `<li><time>${E(r.fecha).toUpperCase()}</time><span>vs ${E(r.rival)}${cond}</span><b>${E(r.resultado)}</b><em${gano?'':' class="l"'}>${gano?'GANÓ':'PERDIÓ'}</em></li>`}).join('')})});
+H('Partidos').then(rows=>{if(!rows||!rows.length)return;const hoy=new Date();hoy.setHours(0,0,0,0);
+ const fut=rows.filter(r=>{const m=(r.fecha||'').match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{2,4})$/);if(!m)return true;const y=+m[3]<100?2000+ +m[3]:+m[3];return new Date(y,m[2]-1,m[1])>=hoy}).slice(0,8);
+ if(!fut.length)return;document.getElementById('prox-l').innerHTML=fut.map(r=>`<li><time>${E(r.fecha)}${r.hora?' · '+E(r.hora):''}</time><span class="rm">${E((r.rama||'').toUpperCase())}</span><b>vs ${E(r.rival)}</b><small>${[r.lugar,r.competencia].filter(Boolean).map(E).join(' · ')}</small></li>`).join('');
+ document.getElementById('prox').hidden=false});
+})();
 </script>
 <script src="assets/whatsapp.js" defer></script>
 </body>

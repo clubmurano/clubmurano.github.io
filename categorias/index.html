@@ -162,6 +162,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #ffd21f;outline-offset:3p
  </div>
 </footer>
 
+<script src="../assets/hoja.js"></script>
 <script>
 {
 /* logo M (igual que en la portada) */
@@ -235,6 +236,17 @@ tabs.forEach((t,i)=>{t.addEventListener('click',()=>show(t.dataset.r,1));
 const h=location.hash.slice(1),r0=h.split('-')[0];
 show(C[r0]?r0:'damas');
 if(h.includes('-')){const el=document.getElementById(h);el&&el.scrollIntoView()}
+/* ===== DATOS DESDE LA PLANILLA DE GOOGLE (pestaña "Categorias", ver assets/hoja.js) ===== */
+if(window.MuranoHoja)MuranoHoja('Categorias').then(rows=>{if(!rows||!rows.length)return;const E=MuranoHoja.esc,N=MuranoHoja.norm;
+ const nc={damas:[],varones:[],master:[]};
+ rows.forEach(r=>{const rn=N(r.rama),rama=rn.startsWith('var')?'varones':rn.startsWith('mas')?'master':rn.startsWith('dam')?'damas':'';if(!rama||!r.categoria)return;
+  let k=nc[rama].find(x=>x.c===E(r.categoria));if(!k){const an=r['anos de nacimiento']||'';k={c:E(r.categoria),sub:E(r.subtitulo||''),anos:E(an),foto:'',g:[]};nc[rama].push(k)}
+  else if(!k.anos&&r['anos de nacimiento'])k.anos=E(r['anos de nacimiento']);
+  const gn=E(r.grupo||'Equipo');let g=k.g.find(x=>x[0]===gn);if(!g){g=[gn,(r.entrenador||'').split('/').map(x=>E(x.trim())).filter(Boolean),[]];k.g.push(g)}
+  const sd=N(r.sede||'');if(r.dias||r.horario)g[2].push([E(r.dias||''),E(r.horario||''),sd.startsWith('rot')?'ROT':sd.startsWith('saint')?'SJ':'MB'])});
+ Object.keys(nc).forEach(k=>{if(nc[k].length)C[k]=nc[k]});
+ const cur=(tabs.find(t=>t.getAttribute('aria-selected')==='true')||tabs[0]).dataset.r;show(cur);
+ const h2=location.hash.slice(1);if(h2.includes('-')){const el=document.getElementById(h2);el&&el.scrollIntoView()}});
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-cat]');if(a)(window.dataLayer=window.dataLayer||[]).push({event:'cta_click',cta:'inscribirse_categoria',categoria:a.dataset.cat})});
 }
 </script>
