@@ -76,6 +76,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #ffd21f;outline-offset:3p
 .sec.dark{background:var(--bk);color:#fff}
 .sec h2{font-size:clamp(48px,6.5vw,96px);line-height:.92}
 .lbl{font:700 13px Archivo,sans-serif;color:var(--or);margin:0 0 10px}
+.top p.lbl,.head p.lbl{font-size:13px;color:var(--or);max-width:none;margin:0 0 10px}
 .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:44px}
 .head p{max-width:380px;margin:0;font-size:17px;color:#444}.dark .head p{color:#bbb}
 .demo-tag{display:inline-block;margin-left:10px;padding:4px 8px;border:1.5px dashed currentColor;font:700 10px Archivo,sans-serif;letter-spacing:.1em;vertical-align:middle;opacity:.7}
@@ -266,7 +267,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #ffd21f;outline-offset:3p
  <div class="wrap">
   <p><strong>CLUB DEPORTIVO MURANO</strong><br>Vóleibol · Santiago</p>
   <p><a href="mailto:adm.clubmurano@gmail.com">adm.clubmurano@gmail.com</a><br>Sandra Henríquez · <a href="https://wa.me/56934669318" target="_blank" rel="noopener">+56 9 3466 9318</a></p>
-  <p>Instagram <a href="https://www.instagram.com/muranovoley/" target="_blank" rel="noopener">@muranovoley</a></p>
+  <p>Instagram <a href="https://www.instagram.com/muranovoley/" target="_blank" rel="noopener">@muranovoley</a><br><a href="../auspicios/">Auspicia a Murano →</a></p>
  </div>
 </footer>
 
@@ -316,5 +317,6 @@ f.addEventListener('submit',async e=>{e.preventDefault();const ok=f.querySelecto
 document.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.href.includes('instagram.com'))dl({event:'social_click',network:'instagram',link_url:a.href})});
 }
 </script>
+<script src="../assets/whatsapp.js" defer></script>
 </body>
 </html>
