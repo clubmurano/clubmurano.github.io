@@ -80,6 +80,7 @@ img{height:auto}
 .igl:hover{border-color:var(--or);color:var(--or)}
 .igl svg{width:22px;height:22px}
 @media(max-width:980px){.igl{margin-left:auto}.nav .btn{margin-left:0!important}}
+@media(max-width:520px){.brand{font-size:19px;gap:8px}.brand svg{width:44px;height:34px}.igl{width:40px;height:40px}.nav .btn{min-height:40px;padding:0 14px;font-size:11px}.nav .wrap{gap:4px 10px}.hero{padding-top:150px}}
 @media(max-width:980px){.nav .wrap{flex-wrap:wrap;height:auto;padding-top:10px;gap:4px 16px}.links{order:3;width:100%;margin:0;gap:18px}.nav .btn{margin-left:auto}html{scroll-padding-top:120px}}
 </style>
 <header class="nav">
@@ -144,7 +145,7 @@ img{height:auto}
   <div class="bajada">
    <p>Club Deportivo Murano. Vóleibol chileno desde la Sub 12 hasta el primer equipo.</p>
    <div class="badges"><span>★ Liga A1 · Campeonas 2025-26</span><span>★ Tricampeones varones · A1</span><span>★ Sudamericano de clubes</span></div>
-   <div class="ctas"><a class="btn" href="#valores">Únete al club</a><a class="btn ghost" href="#verano">Verano 2027</a></div>
+   <div class="ctas"><a class="btn" href="categorias/">Ver categorías</a><a class="btn ghost" href="#valores">Únete al club</a></div>
   </div>
  </div>
  <div class="tag l"><b>DAMAS · LIGA A1</b><strong>Campeonas</strong><small>Temporadas 2023 y 2025</small></div>
@@ -161,6 +162,34 @@ img{height:auto}
 <section class="ticker" aria-label="Títulos del club">
  <div class="rip" data-c="#ff5a00" data-r="#f4eee3"></div>
  <div class="run"><span>Campeonas Liga A1 2025-26</span>●<span>Tricampeones varones</span>●<span>Sudamericano de clubes</span>●<span>De la Sub 12 al primer equipo</span>●<span>Vamos Murano</span>●<span>Campeonas Liga A1 2025-26</span>●<span>Tricampeones varones</span>●<span>Sudamericano de clubes</span>●<span>De la Sub 12 al primer equipo</span>●<span>Vamos Murano</span>●</div>
+</section>
+
+<!-- ============ CATEGORÍAS (acceso a la página) ============ -->
+<style>
+.cats .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.cc{background:var(--bk);color:#fff;border-top:8px solid var(--or);box-shadow:6px 6px 0 var(--bk);display:flex;flex-direction:column}
+.cct{display:grid;grid-template-columns:1fr auto;align-items:end;gap:4px 12px;padding:26px 24px 20px;color:#fff;text-decoration:none}
+.cct small{grid-column:1/-1;color:var(--or);font:700 11px Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.cct h3{font-size:clamp(44px,4.6vw,64px);line-height:.9}
+.cct span{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--or);color:var(--bk);font:700 24px Archivo,sans-serif;transition:transform .2s}
+.cct:hover span{transform:translateX(4px)}
+.ccc{display:flex;flex-wrap:wrap;gap:8px;padding:0 24px 24px}
+.ccc a{border:1.5px solid #fff;border-radius:999px;padding:8px 13px;color:#fff;text-decoration:none;font:700 11px Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.ccc a:hover{background:var(--or);border-color:var(--or);color:var(--bk)}
+.cats .more{margin-top:36px}
+@media(max-width:900px){.cats .grid3{grid-template-columns:1fr}}
+</style>
+<section class="sec cream cats" id="categorias">
+ <div class="rip" data-c="#efe9df" data-r="#ffffff"></div>
+ <div class="wrap">
+  <div class="head"><div><p class="lbl">Formativas y primer equipo</p><h2>Nuestras<br>categorías</h2></div><p>Grupos, entrenadores, días, horarios y sede de cada categoría, de la Sub 12 al primer equipo.</p></div>
+  <div class="grid3">
+   <article class="cc"><a class="cct" href="categorias/#damas"><small>Sub 12 a Liga A1</small><h3>Damas</h3><span aria-hidden="true">→</span></a><div class="ccc"><a href="categorias/#damas-sub-12">Sub 12</a><a href="categorias/#damas-sub-14">Sub 14</a><a href="categorias/#damas-sub-16">Sub 16</a><a href="categorias/#damas-sub-18">Sub 18</a><a href="categorias/#damas-tc-b">TC B</a><a href="categorias/#damas-tc-a1">TC A1</a></div></article>
+   <article class="cc"><a class="cct" href="categorias/#varones"><small>Sub 12 a Liga A1</small><h3>Varones</h3><span aria-hidden="true">→</span></a><div class="ccc"><a href="categorias/#varones-sub-12">Sub 12</a><a href="categorias/#varones-sub-14">Sub 14</a><a href="categorias/#varones-sub-16">Sub 16</a><a href="categorias/#varones-sub-18">Sub 18</a><a href="categorias/#varones-tc-b">TC B</a><a href="categorias/#varones-tc-a1">TC A1</a></div></article>
+   <article class="cc"><a class="cct" href="categorias/#master"><small>Adultos</small><h3>Master</h3><span aria-hidden="true">→</span></a></article>
+  </div>
+  <a class="btn more" href="categorias/">Ver todas las categorías →</a>
+ </div>
 </section>
 
 <!-- ============ REFUERZOS ============ -->
